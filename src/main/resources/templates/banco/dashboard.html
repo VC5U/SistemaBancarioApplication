@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Banco Seguro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">🏦 Banco Seguro</a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3">
+                    Bienvenido, <span th:text="${cliente?.nombres + ' ' + cliente?.apellidos}">Usuario</span>
+                </span>
+                <a th:href="@{/auth/logout}" class="btn btn-outline-light btn-sm">Cerrar Sesión</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-8">
+                <!-- Información de la Cuenta -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">📊 Resumen de Cuenta</h5>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${cuentaPrincipal != null}">
+                            <p><strong>Número de Cuenta:</strong> <span th:text="${cuentaPrincipal.numeroCuenta}"></span></p>
+                            <p><strong>Tipo de Cuenta:</strong> <span th:text="${cuentaPrincipal.tipoCuenta}"></span></p>
+                            <p><strong>Saldo Disponible:</strong> <span th:text="${'$' + cuentaPrincipal.saldo}"></span></p>
+                        </div>
+                        <div th:if="${cuentaPrincipal == null}">
+                            <p class="text-muted">No se encontró información de cuenta</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Últimas Transacciones -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">🔄 Últimas Transacciones</h5>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${transacciones != null and !transacciones.empty}">
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Fecha</th>
+                                            <th>Descripción</th>
+                                            <th>Tipo</th>
+                                            <th>Monto</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="transaccion : ${transacciones}">
+                                            <td th:text="${#temporals.format(transaccion.fecha, 'dd/MM/yyyy HH:mm')}"></td>
+                                            <td th:text="${transaccion.descripcion}"></td>
+                                            <td th:text="${transaccion.tipo}"></td>
+                                            <td th:text="${'$' + transaccion.monto}"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div th:if="${transacciones == null or transacciones.empty}">
+                            <p class="text-muted">No hay transacciones recientes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <!-- Información del Cliente -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">👤 Información Personal</h5>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${cliente != null}">
+                            <p><strong>Cédula:</strong> <span th:text="${cliente.cedula}"></span></p>
+                            <p><strong>Nombre:</strong> <span th:text="${cliente.nombres + ' ' + cliente.apellidos}"></span></p>
+                            <p><strong>Email:</strong> <span th:text="${cliente.email}"></span></p>
+                            <p><strong>Teléfono:</strong> <span th:text="${cliente.telefono ?: 'No registrado'}"></span></p>
+                        </div>
+                        <div th:if="${cliente == null}">
+                            <p class="text-muted">No se encontró información del cliente</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acciones Rápidas -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">⚡ Acciones Rápidas</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-primary">Transferencia</button>
+                            <button class="btn btn-outline-success">Pago de Servicios</button>
+                            <button class="btn btn-outline-info">Consultar Saldo</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 Banco Seguro. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
